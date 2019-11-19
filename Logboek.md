@@ -26,9 +26,7 @@ This function calls the fetchData function and passes its parameters to it. This
 export function mapData(url, query) {
 	return fetchData(url, query)
 		.then(
-			// result is the promiseValue Array
 			result => {
-				//mapping through the array and returning for each item the geoName and qty
 				result.map(
 					item => {
 						let geoName = item.herkomstSuperLabel.value;
@@ -42,6 +40,43 @@ export function mapData(url, query) {
 			})
 }
 ```
+
+So now I can receive for each item the geoName and qty, the next step is to write some D3 code. I've started with creating a function that creates a SVG which will be the frame of the data visualisation.
+
+**Sidenote:** Some of this code I'd already wrote in from my previous project. Within this project I've iterated on the code and made a functional programming pattern of it with some improvements in the code and structure.
+
+So the underneath function receives one parameter that is used to define the selector. This selector selects the location of a DOM element and appends things, like a svg and attributes to it.
+
+```javascript
+export function createSVG(selector, width, height) {
+	d3.select(selector)
+		.append("svg")
+		.attr("width", width)
+		.attr("height", height)
+		.append("g")
+		.attr("class", "groupCircles")
+		.attr("transform", "translate(" + width / 2.5 + ", " + height / 4 + ")");
+}
+```
+After creating a the frame of the data visualisation, I've created a function that creates circles based on the data I pass it. This function receives 3 parameters, I've defined them as `findSelector`, `searchSelector` and `data`. 
+1. `findSelector` parameter selects a DOM element with the `select` function.
+2. `searchSelector` parameter checks inside the `findSelector` for its parameter.
+3. `data` parameter passes its data to the `data` function which binds it to the selection.
+4. D3 passes the leftover of the `searchSelector` to the `enter` function which created an item for each leftover data item. 
+5. `append` function creates an element for each leftover in the `enter` function.
+
+So if there is no DOM element, the searchSelector won't find anything. D3 receives the data and knows that there isn't a DOM element so it creates one with `enter` and appends elements and its attributes to it.
+
+```javascript
+export function createCircles(findSelector, searchSelector, data) {
+	d3.select(findSelector).selectAll(searchSelector)
+		.data(data)
+		.enter()
+		.append("circle")
+		.attr("class", ".circle")
+}
+```
+
 
 # Wednesday, oct 20
 # Thursday, oct 21
