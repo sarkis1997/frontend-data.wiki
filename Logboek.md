@@ -19,6 +19,30 @@ function fetchData(url, query) {
 }
 ```
 
+After returning the result, I could do more things in this function, but I decided to split my functions more to get a better structure. So I passed this function into another function as a callback function. 
+
+This function calls the fetchData function and passes its parameters to it. This mapData functions maps through the result and returns for each item the geoName and Qty.
+```javascript
+export function mapData(url, query) {
+	return fetchData(url, query)
+		.then(
+			// result is the promiseValue Array
+			result => {
+				//mapping through the array and returning for each item the geoName and qty
+				result.map(
+					item => {
+						let geoName = item.herkomstSuperLabel.value;
+						let qty = item.choCount.value;
+						return {
+							geoName,
+							qty
+						}
+					}
+				)
+			})
+}
+```
+
 # Wednesday, oct 20
 # Thursday, oct 21
 # Friday, oct 22
