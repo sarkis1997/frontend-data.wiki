@@ -80,6 +80,21 @@ export function createCircles(findSelector, searchSelector, data) {
 # Wednesday, oct 20
 I've encountered a problem. I am loading data into my application, but as I want nested categories I had to figure out how I am going to do it. I've already wrote a functional pattern for fetching data and another function for returning the exact data I want from the data I fetch. Well the thing is now, how am I going to append svg and circles to each data fetch and connect it.
 
+After many attempts I've made some progress. This piece of code is passing dynamically data to D3 through the 3rd parameter in the function createCircles. I was struggling on passing data dynamically on every execution of a fetch. I had already figured out with a lot of `console.log` that the data was not reaching the function, because the fetch wasn't fulfilled yet while the variable was passed empty to the function as 3rd parameter.
+
+```javascript
+async function createViz(url, query) {
+
+	createSVG('.chart', 1000, 750);
+	let qty = await mapDataQty(url, query);
+	console.log(qty);
+	createCircles('.groupCircles', '.circle', qty)
+
+}
+```
+
+The next struggle is the first parameter that is passed in the `createCircles` function. That first parameter defines the DOM element on which the circles will be append. So what's happening now is that every time a new createViz function is executed, all the circles are being appended to the .groupCircles class. I need to figure out how I am going to append the circles to its own group.  
+
 # Thursday, oct 21
 # Friday, oct 22
 # Monday, oct 25
