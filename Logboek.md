@@ -77,8 +77,9 @@ export function createCircles(findSelector, searchSelector, data) {
 }
 ```
 
-
 # Wednesday, oct 20
+I've encountered a problem. I am loading data into my application, but as I want nested categories I had to figure out how I am going to do it. I've already wrote a functional pattern for fetching data and another function for returning the exact data I want from the data I fetch. Well the thing is now, how am I going to append svg and circles to each data fetch and connect it.
+
 # Thursday, oct 21
 # Friday, oct 22
 # Monday, oct 25
