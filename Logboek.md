@@ -103,6 +103,23 @@ async function createViz(url, query) {
 }
 ```
 
+I've figured out how to add the circles to its own group. It was pretty easy, but I was struggling for a long time with it. I've made from the 2 different functions 1 function. I am creating a `g` and appending to this element. Very easy, I was just thinking to difficult.
+
+```javascript
+export function createGroupCircles(selector, width, height, data) {
+	d3.select(selector)
+		.append("g")
+		.attr("class", "groupCircles")
+		.attr("transform", "translate(" + width / 2.5 + ", " + height / 4 + ")")
+		.selectAll('.circle')
+		.data(data)
+		.enter()
+		.append("circle")
+		.attr("class", function(data, index){
+			return 'item'+index;})
+}
+```
+
 # Thursday, oct 21
 # Friday, oct 22
 # Monday, oct 25
