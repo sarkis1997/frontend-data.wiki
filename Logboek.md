@@ -95,6 +95,14 @@ async function createViz(url, query) {
 
 The next struggle is the first parameter that is passed in the `createCircles` function. That first parameter defines the DOM element on which the circles will be append. So what's happening now is that every time a new createViz function is executed, all the circles are being appended to the .groupCircles class. I need to figure out how I am going to append the circles to its own group.  
 
+I still haven't figured it out, but in the meanwhile I've improved my code a bit. The variable I created was unnecessary. I've inserted the await function direct as parameter. The reason this is working, is because the execution of the function, will wait until the mapData function will resolve. When this function resolves, it returns its value, which is a array. This way the code is shorter and more readable.
+ 
+```javascript
+async function createViz(url, query) {
+	createGroupCircles('.chart', 1000, 750, await mapData(url, query));
+}
+```
+
 # Thursday, oct 21
 # Friday, oct 22
 # Monday, oct 25
