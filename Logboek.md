@@ -121,6 +121,18 @@ export function createGroupCircles(selector, width, height, data) {
 ```
 
 # Thursday, oct 21
+I've started to play around with adding force, but soon I've figured out that the next step for me is to clean my data. I am fetching now data with a static query, but this query needs to be dynamic. I should write a function that does something like checking if this query have a child (Narrower skos geoname). So the first step is to escape the es6 string also called string interpolation. 
+
+```javascript
+`SELECT ?herkomstSuper ?herkomstSuperLabel (COUNT(?cho) AS ?choCount) 
+WHERE {
+  ${url} skos:narrower ?herkomstSuper .
+`
+```
+
+
+
+
 # Friday, oct 22
 # Monday, oct 25
 # Tuesday, oct 26
