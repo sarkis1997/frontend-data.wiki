@@ -155,6 +155,16 @@ function checkURIchild() {
 
 ```
 
+After a few hours of trial and error I've made a little progress. I am able to add a array called children to the first fetched array. The only thing is that It's receiving the same query, the URI is not changing. And I think that is because I've passed in the higher order function the query and it's still using the same URI.
+```javascript
+data.forEach(
+	item => {
+		console.log(item)
+		URI = item.herkomstSuper.value
+		item.children = fetchData(url, query)
+	}
+)
+```
 
 # Friday, oct 22
 # Monday, oct 25
