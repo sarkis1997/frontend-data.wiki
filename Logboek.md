@@ -129,8 +129,31 @@ WHERE {
   ${url} skos:narrower ?herkomstSuper .
 `
 ```
+When I fetch the first query, I receive 'herkomstSuper' which is a URI. I think that if I can pass this URI dynamically and keep checking if there is any child URI, I could go all the way from top to down in the object structure of the NMVW database.
 
+I am trying to check the length of the returned array, if that's 0: log something, else map through the array and set for each item the URI and fetch it's data with the fetchData function. This isn't going as expected, it return me 7 for each item the same array. It looks like the changed URI isn't passed into the function.
 
+```javascript
+function checkURIchild() {
+	fetchData(url_NMVW07, query)
+		.then(
+			data => {
+				if (data.length < 1) {
+					console.log('no children more')
+				}
+				else {
+					data.map(
+						async item => {
+							URI = item.herkomstSuper.value
+							console.log(fetchData(url_NMVW07, query))
+						}
+					)
+				}
+			}
+		)
+}
+
+```
 
 
 # Friday, oct 22
