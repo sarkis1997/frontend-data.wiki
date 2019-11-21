@@ -175,6 +175,47 @@ console.log(URI)
 
 This is going well, so that means that it's going wrong calling the fetchData function, the parameters don't change.
 
+🎊 🎊 🎊\
+🎊 🎊 🎊## \
+I've succeed to map through the fetched data and fetch its children.
+
+I turned the variable query into a function that returns a string. The function can receive a parameter `URI`, this sets the URI in the query dynamically.
+
+```javascript
+export function makeQuery(URI) {...}
+```
+
+When invoking the `checkURIchild` function, I'm passing the URI as parameter. Above the function, in the file I've set the URI variable as follow:
+```javascript
+let URI = `https://hdl.handle.net/20.500.11840/termmaster2`;
+```
+In the function `checkURIchild` I am changing this variable to the current item URI and set the current items child to a new fetch function witch receives the new URI as parameter.
+
+```javascript
+function checkURIchild(url, query) {
+	fetchData(url, query)
+		.then(
+			data => {
+				if (data.length < 1) {
+					console.log('no children more')
+				} else {
+
+					data.forEach(
+						item => {
+							console.log(item)
+							URI = item.herkomstSuper.value;
+							item.children = fetchData(url, makeQuery(URI))
+						}
+
+					)
+				}
+			}
+		)
+}
+
+checkURIchild(url_NMVW07, makeQuery(URI));
+```
+
 
 # Friday, oct 22
 # Monday, oct 25
