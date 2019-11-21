@@ -253,6 +253,35 @@ function checkURIchild(url, query) {
 }
 ```
 
+I've figured out how to loop over each object and keep checking. This codes runs on fetch a function called `checkCild`. This functions checks if the array is contains any value, if that's true it creates for each item a new URI and calls the higher order function passing its own URI. This keeps looping until the child array doesn't contain anything.
+
+```javascript
+fetchAllData(url_NMVW07, makeQuery(URI));
+
+function fetchAllData(url, query) {
+	fetchData(url, query)
+		.then(
+			result => checkChild(url, query, result)
+		)
+}
+
+function checkChild(url, query, result) {
+	if (result.length > 0) {
+		result.forEach(
+			item => {
+				let newURI = item.herkomstSuper.value;
+				console.log(item)
+				fetchAllData(url_NMVW07, makeQuery(newURI))
+
+			}
+		)
+	}
+}
+```
+
+The next step is to find a solution on adding all the nested objects to each other as child to create 1 big object.
+
+
 # Friday, oct 22
 # Monday, oct 25
 # Tuesday, oct 26
