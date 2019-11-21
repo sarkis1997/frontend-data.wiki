@@ -216,6 +216,7 @@ function checkURIchild(url, query) {
 checkURIchild(url_NMVW07, makeQuery(URI));
 ```
 
+The next step is to keep doing this (looping) pattern until the last level of objects.
 
 # Friday, oct 22
 # Monday, oct 25
