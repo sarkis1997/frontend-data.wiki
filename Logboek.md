@@ -218,6 +218,41 @@ checkURIchild(url_NMVW07, makeQuery(URI));
 
 The next step is to keep doing this (looping) pattern until the last level of objects.
 
+I've figured out that keep mapping over the results and appending children works. Now I need to figure out how I can make this automatically instead of writing it manually.
+
+```javascript
+function checkURIchild(url, query) {
+	fetchData(url, query)
+		.then(
+			data => {
+				console.log(data)
+				if (data.length < 1) {
+					console.log('no children more')
+				} else {
+					data.forEach(
+						item => {
+							URI = item.herkomstSuper.value;
+							item.children = fetchData(url, makeQuery(URI))
+								.then(
+									data => {
+										console.log(data)
+										data.forEach(
+											item => {
+												URI = item.herkomstSuper.value;
+												item.children = fetchData(url, makeQuery(URI))
+											}
+										)
+									}
+								)
+						}
+
+					)
+				}
+			}
+		)
+}
+```
+
 # Friday, oct 22
 # Monday, oct 25
 # Tuesday, oct 26
