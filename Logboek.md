@@ -354,8 +354,8 @@ function checkSelection() {
 ```
 
 ## SIDENOTE :boom::boom::boom::boom::boom::boom::boom::boom::boom::boom:
-**Had a talk with Laurens about nesting and linking data.**
-Before I was trying to nest all the children (all data) into 1 object. Well this is not necessary. Instead I need to create a variable called 'parent' on every fetch. The next step is to create a child object which returns a data fetch with its parents URI. The last step is to create a line with D3. The parent node will be the source and the child node will be the target.
+### Had a talk with Laurens about nesting and linking data.
+**Before I was trying to nest all the children (all data) into 1 object. Well this is not necessary. Instead I need to create a variable called 'parent' on every fetch. The next step is to create a child object which returns a data fetch with its parents URI. The last step is to create a line with D3. The parent node will be the source and the child node will be the target.**
 
 
 
