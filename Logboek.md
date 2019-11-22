@@ -176,7 +176,7 @@ console.log(URI)
 This is going well, so that means that it's going wrong calling the fetchData function, the parameters don't change.
 
 🎊 🎊 🎊\
-🎊 🎊 🎊## \
+🎊 🎊 🎊\
 I've succeed to map through the fetched data and fetch its children.
 
 I turned the variable query into a function that returns a string. The function can receive a parameter `URI`, this sets the URI in the query dynamically.
@@ -317,14 +317,19 @@ function checkURIchild(url, query) {
 }
 ```
 For now I've left it aside. I've started creating colors which depends on the qty objects. The colors get appended to the circles and the sidebar. In HTML I've created a sidebar and appended a `h1` and `h2`. The `h1` will receive the location names and the h2 the qty objects. Underneath I've created the filter. This filter has a select list. Each option is getting passed dynamically. I am doing this by creating a function which I've called 'addToList'. This function uses another function which I've created earlier to fetch data, the `mapData` function. This function fetches data and maps through it and returns for each item the geoName, geoURI and objQTY. After calling this function, I'm assigning for each each item the following code:
+
 ```javascript
 let select = document.querySelector('#select');
-					select.addEventListener('change', checkSelection)
-					let option = document.createElement('option')
-					option.value = item.geoURI
-					option.innerHTML = item.geoName;
-					select.appendChild(option)
+select.addEventListener('change', checkSelection)
+let option = document.createElement('option')
+option.value = item.geoURI
+option.innerHTML = item.geoName;
+select.appendChild(option)
 ```
+
+I select the HTML `select` element and append a event listener which invokes the function `checkSelection` on change of its value. Then I create a variable that creates a HTML `option` element and set its value to the URI of the current item and the name to the geoName of its item. After creating the `option` element, I append it to the `select` element.
+
+the `checkSelection` function creates a variable `selectedURI` which value is equal to the selected option value. Once knowing the selected option, I re-render the data visualisation calling the `createViz` function and passing the new `selectedURI` as parameter to fetch the data of this URI.
 
 ```javascript
 export function addToList(url, query) {
@@ -341,7 +346,18 @@ export function addToList(url, query) {
 				})
 			})
 }
+
+function checkSelection() {
+	var selectedURI = this.options[select.selectedIndex].value;
+	createViz(url_NMVW07, makeQuery(selectedURI))
+}
 ```
+
+## SIDENOTE :boom::boom::boom::boom::boom::boom::boom::boom::boom::boom:
+**Had a talk with Laurens about nesting and linking data.**
+Before I was trying to nest all the children (all data) into 1 object. Well this is not necessary. Instead I need to create a variable called 'parent' on every fetch. The next step is to create a child object which returns a data fetch with its parents URI. The last step is to create a line with D3. The parent node will be the source and the child node will be the target.
+
+
 
 # Monday, oct 25
 # Tuesday, oct 26
