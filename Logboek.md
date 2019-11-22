@@ -316,6 +316,32 @@ function checkURIchild(url, query) {
 			})
 }
 ```
+For now I've left it aside. I've started creating colors which depends on the qty objects. The colors get appended to the circles and the sidebar. In HTML I've created a sidebar and appended a `h1` and `h2`. The `h1` will receive the location names and the h2 the qty objects. Underneath I've created the filter. This filter has a select list. Each option is getting passed dynamically. I am doing this by creating a function which I've called 'addToList'. This function uses another function which I've created earlier to fetch data, the `mapData` function. This function fetches data and maps through it and returns for each item the geoName, geoURI and objQTY. After calling this function, I'm assigning for each each item the following code:
+```javascript
+let select = document.querySelector('#select');
+					select.addEventListener('change', checkSelection)
+					let option = document.createElement('option')
+					option.value = item.geoURI
+					option.innerHTML = item.geoName;
+					select.appendChild(option)
+```
+
+```javascript
+export function addToList(url, query) {
+	mapData(url, query)
+		.then(
+			data => {
+				data.forEach(item => {
+					let select = document.querySelector('#select');
+					select.addEventListener('change', checkSelection)
+					let option = document.createElement('option')
+					option.value = item.geoURI
+					option.innerHTML = item.geoName;
+					select.appendChild(option)
+				})
+			})
+}
+```
 
 # Monday, oct 25
 # Tuesday, oct 26
