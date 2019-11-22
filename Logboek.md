@@ -281,8 +281,42 @@ function checkChild(url, query, result) {
 
 The next step is to find a solution on adding all the nested objects to each other as child to create 1 big object.
 
-
 # Friday, oct 22
+I've found a way to manually nest the child elements. The only problem is that I need to keep writing the same code over and over to map over the data. This is not functional, I need to figure out a way to do this automatically. Also is the data saved in a promise, I need to find a way to nest all the data on a correct way to use in D3.
+
+```javascript
+function checkURIchild(url, query) {
+	mapData(url, query)
+		.then(
+			data => {
+				console.log(data)
+				return data.map(
+						item => {
+							console.log(item)
+							return item.child = mapData(url, makeQuery(item.uri))
+								.then(
+									data => {
+										console.log(data)
+										return data.map(
+											item => {
+												console.log(item)
+												return item.child = mapData(url, makeQuery(item.uri))
+													.then(
+														data => {
+															console.log(data)
+															return data.map(
+																item => {
+																	console.log(item)
+																	return item.child = mapData(url, makeQuery(item.uri))
+																})
+														})
+											})
+									})
+						})
+			})
+}
+```
+
 # Monday, oct 25
 # Tuesday, oct 26
 # Wednesday, oct 27
