@@ -404,6 +404,17 @@ export function createNodes(data) {
 
 At this point, I am able to pass the geoURI to and receive the childNode. The parentNode is equal to the items geoName which I've declared before. The childNode is a array, so I need to map through the array and return its geoURI to make links with the parent node.
 
+I've reduced the createNodes function to:
+```javascript
+function createChildAndParentNode(data) {
+	return data.map(
+			item => {
+				item.childNode = mapData(url_NMVW07, makeQuery(item.geoURI))
+			})
+}
+```
+This creates also a childNode property.
+
 # Wednesday, oct 27
 # Thursday, oct 28
 # Friday, oct 29
