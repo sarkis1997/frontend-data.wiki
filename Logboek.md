@@ -413,7 +413,7 @@ function createChildAndParentNode(data) {
 			})
 }
 ```
-This creates also a childNode property.
+This creates also a childNode property. The parent property I was creating was unnecessary, because the parentNode is already declared as the geoURI property.
 
 # Wednesday, oct 27
 # Thursday, oct 28
