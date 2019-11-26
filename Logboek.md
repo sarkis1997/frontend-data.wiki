@@ -415,6 +415,21 @@ function createChildAndParentNode(data) {
 ```
 This creates also a childNode property. The parent property I was creating was unnecessary, because the parentNode is already declared as the geoURI property.
 
+After doing research, I found out that I need to specify a object that contains objects with "source" and "target" properties.
+
+```javascript
+export function createLinks(data) {
+	createChildAndParentNode(data);
+	data.map(item => {
+	//	console.log(item);
+		nodeLinks.push(
+			{source: item.geoURI,
+			target: item.childNode}
+			)
+	})
+}
+```
+
 # Wednesday, oct 27
 # Thursday, oct 28
 # Friday, oct 29
