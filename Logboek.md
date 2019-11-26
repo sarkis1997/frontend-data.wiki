@@ -418,6 +418,9 @@ This creates also a childNode property. The parent property I was creating was u
 After doing research, I found out that I need to specify a object that contains objects with "source" and "target" properties.
 
 ```javascript
+let nodeLinks = [];
+console.log(nodeLinks);
+
 export function createLinks(data) {
 	createChildAndParentNode(data);
 	data.map(item => {
