@@ -360,6 +360,49 @@ function checkSelection() {
 
 # Tuesday, oct 26
 
+I've started with a fresh look to my code and I figured out that I was thinking too complicated. The solution is much easier. The main issue was, that I was trying to map through the same data a few times. Instead I could use the return function and do things after the return. So I threw away my code and started thinking in steps again. Step by step I came to the following code:
+
+```javascript
+export function mapData(url, query) {
+	return fetchData(url, query)
+		.then(
+			// result is the promiseValue Array
+			data => {
+				//mapping through the array and returning for each item the geoName and qty
+				return data.map(
+					item => {
+						let geoName = item.herkomstSuperLabel.value;
+						let geoURI = item.herkomstSuper.value;
+						let qty = item.choCount.value;
+						return {
+							geoName,
+							geoURI,
+							qty
+						}
+					}
+					)
+			})
+}
+
+
+export function createNodes(data) {
+	return data.map(
+			item => {
+				item.childNode = mapData(url_NMVW07, makeQuery(item.geoURI));
+				let childNode = item.childNode;
+				let parentNode = item.geoName;
+				console.log(parentNode)
+				console.log(childNode)
+				return {
+					childNode,
+					parentNode
+				}
+			}
+		)
+}
+```
+
+At this point, I am able to pass the geoURI to and receive the childNode. The parentNode is equal to the items geoName which I've declared before. The childNode is a array, so I need to map through the array and return its geoURI to make links with the parent node.
 
 # Wednesday, oct 27
 # Thursday, oct 28
