@@ -358,9 +358,9 @@ function checkSelection() {
 **Before I was trying to nest all the children (all data) into 1 object. Well this is not necessary. Instead I need to create a variable called 'parent' on every fetch. The next step is to create a child object which returns a data fetch with its parents URI. The last step is to create a line with D3. The parent node will be the source and the child node will be the target.**
 
 
-
-# Monday, oct 25
 # Tuesday, oct 26
+
+
 # Wednesday, oct 27
 # Thursday, oct 28
 # Friday, oct 29
