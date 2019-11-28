@@ -45,5 +45,20 @@ d3.selectAll('circle')
 		.exit().remove();
 ```
 
+Further in D3, I am using more functional programming.\
+This code created a class for each item (circle), returns and sets it's index dynamically as classname.
 
+```javascript
+.attr("class", function(data, index){
+			return 'item'+index;})
+```
 
+This function returns the radiusScale attribute dynamically as the data quantity property.
+
+```javascript
+.attr("r", function(d) {
+			return radiusScale(d.qty)
+		})
+```
+
+This same principal is used a few times more in the code.
