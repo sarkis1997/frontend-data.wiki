@@ -283,9 +283,7 @@ function checkChild(url, query, result) {
 
 The next step is to find a solution on adding all the nested objects to each other as child to create 1 big object.
 
-
-
-# Tuesday, oct 26
+# Monday, oct 25
 I've found a way to manually nest the child elements. The only problem is that I need to keep writing the same code over and over to map over the data. This is not functional, I need to figure out a way to do this automatically. Also is the data saved in a promise, I need to find a way to nest all the data on a correct way to use in D3.
 
 ```javascript
@@ -320,6 +318,9 @@ function checkURIchild(url, query) {
 			})
 }
 ```
+
+# Tuesday, oct 26
+
 For now I've left it aside. I've started creating colors which depends on the qty objects. The colors get appended to the circles and the sidebar. In HTML I've created a sidebar and appended a `h1` and `h2`. The `h1` will receive the location names and the h2 the qty objects. Underneath I've created the filter. This filter has a select list. Each option is getting passed dynamically. I am doing this by creating a function which I've called 'addToList'. This function uses another function which I've created earlier to fetch data, the `mapData` function. This function fetches data and maps through it and returns for each item the geoName, geoURI and objQTY. After calling this function, I'm assigning for each each item the following code:
 
 ```javascript
