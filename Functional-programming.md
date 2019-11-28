@@ -37,6 +37,13 @@ function checkSelection() {
 }
 ```
 
+This are the functions which get executed on executing the createViz function. So the cool thing is that on every executes of `createGroupCircles`, D3 removes all it's elements before executing and creating the new ones. 
+
+```javscript
+d3.selectAll('circle')
+		.data(data)
+		.exit().remove();
+```
 
 
 
