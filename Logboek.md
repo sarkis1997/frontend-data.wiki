@@ -175,6 +175,8 @@ console.log(URI)
 
 This is going well, so that means that it's going wrong calling the fetchData function, the parameters don't change.
 
+# Friday, oct 22
+
 🎊 🎊 🎊\
 🎊 🎊 🎊\
 I've succeed to map through the fetched data and fetch its children.
@@ -281,7 +283,9 @@ function checkChild(url, query, result) {
 
 The next step is to find a solution on adding all the nested objects to each other as child to create 1 big object.
 
-# Friday, oct 22
+
+
+# Tuesday, oct 26
 I've found a way to manually nest the child elements. The only problem is that I need to keep writing the same code over and over to map over the data. This is not functional, I need to figure out a way to do this automatically. Also is the data saved in a promise, I need to find a way to nest all the data on a correct way to use in D3.
 
 ```javascript
@@ -357,9 +361,10 @@ function checkSelection() {
 ### Had a talk with Laurens about nesting and linking data.
 **Before I was trying to nest all the children (all data) into 1 object. Well this is not necessary. Instead I need to create a variable called 'parent' on every fetch. The next step is to create a child object which returns a data fetch with its parents URI. The last step is to create a line with D3. The parent node will be the source and the child node will be the target.**
 
+# Wednesday, oct 27
+Sick 🤧 
 
-# Tuesday, oct 26
-
+# Thursday, oct 28
 I've started with a fresh look to my code and I figured out that I was thinking too complicated. The solution is much easier. The main issue was, that I was trying to map through the same data a few times. Instead I could use the return function and do things after the return. So I threw away my code and started thinking in steps again. Step by step I came to the following code:
 
 ```javascript
@@ -432,8 +437,4 @@ export function createLinks(data) {
 	})
 }
 ```
-
-# Wednesday, oct 27
-# Thursday, oct 28
-# Friday, oct 29
 
