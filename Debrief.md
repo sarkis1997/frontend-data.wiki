@@ -1,0 +1,2 @@
+## Assignment
+This application is made for the NMVW (National Museum of World Cultures). The assignment is to visualise the recently published digitalised colleciton of the NMVW. It is also an assignment for the course Frontend-Data CMD year 3.
