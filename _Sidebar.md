@@ -13,5 +13,9 @@
 ## Reflection
 * [Using D3.js](https://github.com/sarkis1997/frontend-data/wiki/Reflection)
 
+## Additional documentation
+* [Data Cleaning Pattern](https://github.com/sarkis1997/frontend-data/wiki/Data-cleaning-pattern)
+* [Functional Programming](https://github.com/sarkis1997/frontend-data/wiki/Functional-programming)
+
 ## Log
 * [Complete log](https://github.com/sarkis1997/frontend-data/wiki/Log)
