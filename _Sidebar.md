@@ -1,7 +1,7 @@
 ## Project information
 * [Debrief](https://github.com/sarkis1997/frontend-data/wiki/Debrief)
 * [Concept](https://github.com/sarkis1997/frontend-data/wiki/Concept)
-* [Wednesday, Nov 6](https://github.com/sarkis1997/functional-programming/wiki/Wednesday,-Nov-6)
+* [Data](https://github.com/sarkis1997/frontend-data/wiki/Data)
 * [Thursday, Nov 7](https://github.com/sarkis1997/functional-programming/wiki/Thursday,-Nov-7)
 * [Friday, Nov 8](https://github.com/sarkis1997/functional-programming/wiki/Friday,-Nov-8)
 
