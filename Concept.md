@@ -5,6 +5,10 @@ The NMVW database contains more than 700.000 objects. The NMVW knows that most o
 This app is for the client.
 This data visualisations brings better insight in the collection the NMVW owns.
 
+## Graph type
+I've chosen for a tree lookalike graph. It's also called a force layout.
+It is used to show the connectivity between data(points), which is handy for my case.
+
 ### Interaction
 * Click on a node to toggle its children.
 * Click on a node with children to toggle off the children.
