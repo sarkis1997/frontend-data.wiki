@@ -2,18 +2,13 @@
 * [Debrief](https://github.com/sarkis1997/frontend-data/wiki/Debrief)
 * [Concept](https://github.com/sarkis1997/frontend-data/wiki/Concept)
 * [Data](https://github.com/sarkis1997/frontend-data/wiki/Data)
-* [Thursday, Nov 7](https://github.com/sarkis1997/functional-programming/wiki/Thursday,-Nov-7)
-* [Friday, Nov 8](https://github.com/sarkis1997/functional-programming/wiki/Friday,-Nov-8)
 
-## Collapsible force layout
-* [Monday, Nov 11](https://github.com/sarkis1997/functional-programming/wiki/Monday,-Nov-11)
-* [Tuesday, Nov 12](https://github.com/sarkis1997/functional-programming/wiki/Tuesday,-Nov-12)
-* [Wednesday, Nov 13](https://github.com/sarkis1997/functional-programming/wiki/Wednesday,-Nov-13)
-* [Thursday, Nov 14](https://github.com/sarkis1997/functional-programming/wiki/Thursday,-Nov-14)
-* [Friday, Nov 15](https://github.com/sarkis1997/functional-programming/wiki/Friday,-Nov-15)
-* [Cleaned Dataset](https://github.com/sarkis1997/functional-programming/wiki/Cleaned-dataset)
-* [Pattern](https://github.com/sarkis1997/functional-programming/wiki/Cleaned-dataset#pattern)
-* [Transforming data](https://github.com/sarkis1997/functional-programming/wiki/Transforming-data)
+## D3 Collapsible force layout
+* [Data flow](https://github.com/sarkis1997/functional-programming/wiki/Monday,-Nov-11)
+* [Data pattern](https://github.com/sarkis1997/functional-programming/wiki/Tuesday,-Nov-12)
+* [Force simulation](https://github.com/sarkis1997/functional-programming/wiki/Wednesday,-Nov-13)
+* [Update pattern](https://github.com/sarkis1997/functional-programming/wiki/Thursday,-Nov-14)
+* [Tooltip](https://github.com/sarkis1997/functional-programming/wiki/Friday,-Nov-15)
 
 ## Reflection
-* [Functional Programming](https://github.com/sarkis1997/functional-programming/wiki/Functional-programming)
+* [Using D3.js](https://github.com/sarkis1997/functional-programming/wiki/Functional-programming)
