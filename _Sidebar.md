@@ -14,4 +14,4 @@
 * [Using D3.js](https://github.com/sarkis1997/frontend-data/wiki/Reflection)
 
 ## Log
-* [Using D3.js](https://github.com/sarkis1997/frontend-data/wiki/Log)
+* [Complete log](https://github.com/sarkis1997/frontend-data/wiki/Log)
