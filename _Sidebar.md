@@ -11,4 +11,7 @@
 * [Tooltip](https://github.com/sarkis1997/frontend-data/wiki/Tooltip)
 
 ## Reflection
-* [Using D3.js](https://github.com/sarkis1997/functional-programming/wiki/Reflection)
+* [Using D3.js](https://github.com/sarkis1997/frontend-data/wiki/Reflection)
+
+## Log
+* [Using D3.js](https://github.com/sarkis1997/frontend-data/wiki/Log)
