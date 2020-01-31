@@ -30,7 +30,7 @@ link = link.data(links);
 
 To reset the visualisation I've added a reset button.
 With d3 I've added a click event listener. The nodes and links array are set to default and the update function is called.
-```javscript
+```javascript
 d3.select('#reset')
 	.on('click', () => {
 	nodes = [dataComplete];
