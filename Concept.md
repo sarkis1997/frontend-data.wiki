@@ -14,3 +14,4 @@ It is used to show the connectivity between data(points), which is handy for my 
 * Click on a node with children to toggle off the children.
 * Hover over a node to display its meta.
 * Click on the reset button to reset the whole visualisation.
+* Drag nodes to create a better sight.
