@@ -28,3 +28,25 @@ link = link.data(links);
 	link = link.enter().append("line").merge(link);
 ```
 
+To reset the visualisation I've added a reset button.
+With d3 I've added a click event listener. The nodes and links array are set to default and the update function is called.
+```javscript
+d3.select('#reset')
+	.on('click', () => {
+	nodes = [dataComplete];
+	dataComplete.children[0].map(item => { nodes.push((item)) });
+
+	links = [];
+	links.push(
+		{source: "startPoint", target: "Oceanen"},
+		{source: "startPoint", target: "Antarctica"},
+		{source: "startPoint", target: "Eurazië"},
+		{source: "startPoint", target: "Amerika"},
+		{source: "startPoint", target: "Azië"},
+		{source: "startPoint", target: "Afrika"},
+		{source: "startPoint", target: "Oceanië"}
+		);
+
+	restart()
+	})
+```
