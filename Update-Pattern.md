@@ -11,6 +11,12 @@ links.push(
 	{source: "startPoint", target: "Afrika"},
 	{source: "startPoint", target: "Oceanië"}
 ```
+The nodes are created by selecting svg container and appending a group element. In this group all the 'node' classes are selected. On the first selection the group is empty, so I assign the nodes array from the transformed data to the node group. Before I append all the nodes with the `enter()` function, I check with the `exit()` function for surplus nodes and remove them with the `remove()` function. 
+```
+node = node.data(nodes, function(d) { return d.geoName });
+	node.exit().remove();
+	node = node.enter()
+		.append('circle')
+```
 
-Whenever the user clicks on a node, you will only see other nodes that are directly references by that node. This provides a cleaner view of the requested data where you only see what you need. From here the user can either click on another node which will show nodes that are referenced by that one or reset the entire graph so you will see everything again.
 
