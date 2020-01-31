@@ -5,7 +5,6 @@
 
 ## D3 Collapsible force layout
 * [Data flow](https://github.com/sarkis1997/frontend-data/wiki/Data-flow)
-* [Data pattern](https://github.com/sarkis1997/frontend-data/wiki/Data-pattern)
 * [Update pattern](https://github.com/sarkis1997/frontend-data/wiki/Update-Pattern)
 * [Tooltip](https://github.com/sarkis1997/frontend-data/wiki/Tooltip)
 
