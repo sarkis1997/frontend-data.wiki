@@ -1,4 +1,4 @@
-##Tooltip
+## Tooltip
 
 ### mouseover
 Each node is hoverable and whenever the the node is hovered it shows its metadata, for specific the name and its quantity. To achieve this, I've added 2 event listeners. The first one is the `mouseover` event:
